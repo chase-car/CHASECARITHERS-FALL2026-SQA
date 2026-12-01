@@ -1,0 +1,43 @@
+name: SQA CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sqa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest flake8 pandas numpy ruamel.yaml PyYAML typer requests sarif-om jschema-to-python
+          sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+          sudo chmod +x /usr/local/bin/yq
+      - name: Lint (syntax errors only)
+        run: flake8 . --select=E9,F63,F7,F82 --exclude=TEST_ARTIFACTS --show-source
+      - name: Unit tests
+        run: |
+          python TEST_CONSTANTS.py
+          python TEST_PARSING.py
+        env:
+          FORENSICS_LOG: /dev/null
+      - name: Fuzz 10 methods
+        run: python fuzz.py
+      - name: Run tool with forensics logging
+        continue-on-error: true
+        run: python main.py TEST_ARTIFACTS
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-logs
+          path: |
+            fuzz_results.log
+            forensics.log
+            SLIKUBE.sarif
