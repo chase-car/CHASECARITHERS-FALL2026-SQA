@@ -1,0 +1,32 @@
+fuzz.py seed=5710 iterations=300 methods=10
+unique bugs: 6
+
+[BUG] parser.checkIfWeirdYAML -> TypeError: argument of type 'float' is not iterable
+        if ( any(x_ in yaml_script for x_ in constants.WEIRD_PATHS  ) ):
+                 ^^^^^^^^^^^^^^^^^
+    TypeError: argument of type 'float' is not iterable
+
+[BUG] parser.keyMiner -> RecursionError: maximum recursion depth exceeded
+        p = keyMiner(v, value)
+      [Previous line repeated 994 more times]
+    RecursionError: maximum recursion depth exceeded
+
+[BUG] parser.getSingleDict4MultiDocs -> TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+        dict2ret[k_ + constants.DOT_SYMBOL + constants.YAML_DOC_KW + str(counter)] = dic[k_]
+                 ~~~^~~~~~~~~~~~~~~~~~~~~~
+    TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+[BUG] parser.getSingleDict4MultiDocs -> IndexError: list index out of range
+        dic = dic[0]
+              ~~~^^^
+    IndexError: list index out of range
+
+[BUG] parser.update_json_paths -> TypeError: expected string or bytes-like object, got 'int'
+      File "/home/claude/repo/KubeSec-master/parser.py", line 307, in update_json_paths
+        path_remove_initial_index = regex_remove_initial_index.sub('',path)
+    TypeError: expected string or bytes-like object, got 'int'
+
+[BUG] parser.count_initial_comment_line -> UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf4 in position 2: invalid continuation byte
+        textfile = yamlfile.read()
+      File "<frozen codecs>", line 325, in decode
+    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf4 in position 2: invalid continuation byte
