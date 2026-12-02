@@ -41,5 +41,5 @@ Note: the `main.py` step in CI is marked `continue-on-error`. It fails on the ru
 ## 5. Lessons learned
 - Fuzzing finds missing input validation quickly and most bugs were unchecked types.
 - Many existing tests use hardcoded paths from the author's machine, so they cannot run in CI.
-- `requirements.txt` was UTF-16 and broke `pip install -r`. Hidden dependencies (`yq`, `sarif-om`, `typer`) only showed up when running from a clean environment.
+- `requirements.txt` was UTF-16 and broke `pip install -r`. It fails because parser.show_line_for_paths calls the yq command without error handling, and yq exits with an error on fp.no.reso10.yaml, which crashes the whole run. This is a bug in the original tool. The forensics log is still written up to that point.
 - Forensic logging with hashes gives an audit trail for which file was analysed and what happened.
