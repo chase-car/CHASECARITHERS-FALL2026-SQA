@@ -22,7 +22,21 @@ Also found by running the tool: `main.py` lacked `import typer`/`Path` and never
 On every push/PR: install deps, flake8 syntax lint, unit tests (`TEST_CONSTANTS`, `TEST_PARSING`), `fuzz.py`, `main.py` on `TEST_ARTIFACTS` (continue-on-error), upload `fuzz_results.log`, `forensics.log`, `SLIKUBE.sarif`. The old workflow only ran `TEST_PARSING.py`.
 
 ## 4. Screenshots
-(add: Actions run green, fuzz output, forensics.log)
+**CI run (green):** https://github.com/chase-car/CHASECARITHERS-FALL2026-SQA/actions
+
+![CI run](screenshots/ci-run.png)
+
+![CI artifacts](screenshots/ci-artifacts.png)
+
+**Fuzzing output (6 bugs found):**
+
+![Fuzz output](screenshots/fuzz-output.png)
+
+**Forensics log sample:**
+
+![Forensics log](screenshots/forensics-log.png)
+
+Note: the `main.py` step in CI is marked `continue-on-error`. It fails on the runner (exit code 1) because of an external `yq` dependency, so the run still shows green. The unit tests, lint, `fuzz.py` and log upload all pass.
 
 ## 5. Lessons learned
 - Fuzzing finds missing input validation fast; most bugs were unchecked types.
