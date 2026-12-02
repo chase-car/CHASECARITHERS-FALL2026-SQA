@@ -39,7 +39,7 @@ On every push/PR: install deps, flake8 syntax lint, unit tests (`TEST_CONSTANTS`
 Note: the `main.py` step in CI is marked `continue-on-error`. It fails on the runner (exit code 1) because of an external `yq` dependency, so the run still shows green. The unit tests, lint, `fuzz.py` and log upload all pass.
 
 ## 5. Lessons learned
-- Fuzzing finds missing input validation fast; most bugs were unchecked types.
-- Many existing tests use hardcoded paths from the author's machine (`/Users/arahman/...`), so they cannot run in CI; portable tests matter.
-- `requirements.txt` was UTF-16 and broke `pip install -r`; hidden dependencies (`yq`, `sarif-om`, `typer`) only showed up when running from a clean environment.
-- Forensic logging with hashes gives an audit trail for which file was analysed and what happened, at small cost.
+- Fuzzing finds missing input validation quickly and most bugs were unchecked types.
+- Many existing tests use hardcoded paths from the author's machine, so they cannot run in CI.
+- `requirements.txt` was UTF-16 and broke `pip install -r`. Hidden dependencies (`yq`, `sarif-om`, `typer`) only showed up when running from a clean environment.
+- Forensic logging with hashes gives an audit trail for which file was analysed and what happened.
