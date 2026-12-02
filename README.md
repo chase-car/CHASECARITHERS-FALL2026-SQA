@@ -63,8 +63,4 @@ docker build -t slikube .
 docker run --rm -v /Users/phu/Desktop/tf-open-source/aws-eks-base:/iac --name slikube slikube /iac
 ```
 
-## Collaborators 
-
-Akond Rahman (Lead), Rahul Pandita, and Shazibul Islam Shamim 
-
 
